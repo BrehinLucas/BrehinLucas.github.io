@@ -25,6 +25,18 @@
     });
   }
 
+  for (const b of document.querySelectorAll('.yt')) {
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+      f.title = 'Trailer';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      b.replaceWith(f);
+    });
+  }
+
   const gal = document.querySelector('.gal');
   for (const b of document.querySelectorAll('[data-scroll]')) {
     b.addEventListener('click', () => {
@@ -46,9 +58,7 @@
     const small = s.querySelector('img');
     im.src = s.dataset.full;
     im.alt = small ? small.alt : '';
-    const cap = s.parentElement.querySelector('.cap:not([hidden])');
-    const caps = [...s.parentElement.querySelectorAll('.cap')].filter((c) => getComputedStyle(c).display !== 'none');
-    lb.querySelector('figcaption').textContent = caps.length ? caps[0].textContent : (cap ? cap.textContent : '');
+    lb.querySelector('figcaption').textContent = '';
   };
   shots.forEach((s, i) => s.addEventListener('click', () => {
     show(i);
